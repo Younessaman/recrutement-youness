@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidature E360S, formulaire rapide (sans CV)</title>
+<meta property="og:title" content="Candidature E360S, formulaire rapide (sans CV)">
+<meta property="og:description" content="Pas de CV ? Répondez aux questions, environ 5 minutes. Vos réponses deviennent votre CV pour l'équipe de recrutement.">
+<meta property="og:url" content="https://recrutement-e360s.vercel.app/apercu-formulaire-candidat-v1.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f6fa; color: #123; }
+  .bandeau { background: #0299d0; color: #fff; padding: 26px 18px 20px; text-align: center; }
+  .pastille { display: inline-block; background: #f4e600; color: #0b60ac; font-weight: 800; font-size: 12px; letter-spacing: 1px; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
+  .bandeau h1 { font-size: 24px; line-height: 1.25; }
+  .bandeau p { font-size: 14.5px; margin-top: 8px; opacity: .95; }
+  .carte { max-width: 640px; margin: 18px auto 30px; background: #fff; border-radius: 10px; padding: 20px 18px 24px; box-shadow: 0 2px 10px rgba(11,96,172,.12); }
+  .section { color: #0b60ac; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; margin: 20px 0 6px; border-bottom: 2px solid #f4e600; padding-bottom: 4px; }
+  label { display: block; font-size: 14px; font-weight: 700; margin: 12px 0 4px; }
+  .req { color: #d40000; }
+  input, select, textarea { width: 100%; padding: 10px; border: 1px solid #b9c9d6; border-radius: 6px; font-size: 15px; background: #fff; }
+  textarea { min-height: 60px; }
+  .consent { display: flex; gap: 8px; align-items: flex-start; margin-top: 16px; font-size: 13.5px; font-weight: 400; }
+  .consent input { width: auto; margin-top: 2px; }
+  button.envoyer { margin-top: 20px; width: 100%; padding: 14px; border: none; border-radius: 6px; background: #0b60ac; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .note-demo { max-width: 640px; margin: 14px auto 0; font-size: 12.5px; color: #567; text-align: center; padding: 0 14px; }
+  .ok { background: #e8f6ec; border: 1px solid #9ed3ab; color: #14532d; border-radius: 8px; padding: 12px; font-size: 14.5px; text-align: center; margin-bottom: 16px; }
+  .fiche h2 { font-size: 21px; color: #0b60ac; }
+  .fiche .sub { font-size: 15px; color: #456; margin: 2px 0 10px; }
+  .fiche h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: #0299d0; margin: 14px 0 4px; }
+  .fiche p, .fiche li { font-size: 14.5px; line-height: 1.5; }
+  .fiche ul { padding-left: 18px; }
+  .fiche .note { font-size: 12.5px; color: #567; border-top: 1px solid #dde6ee; margin-top: 14px; padding-top: 8px; }
+  button.retour { margin-top: 16px; width: 100%; padding: 11px; border: 1px solid #0b60ac; border-radius: 6px; background: #fff; color: #0b60ac; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .cache { display: none; }
+</style>
+</head>
+<body>
+<div class="bandeau">
+  <div class="pastille">NOUS EMBAUCHONS</div>
+  <h1>Candidature E360S<br>Formulaire rapide, sans CV</h1>
+  <p>Vous n'avez pas de CV ? Aucun problème. Répondez aux questions ci-dessous, environ 5 minutes. Vos réponses seront présentées à l'équipe de recrutement comme un CV.</p>
+</div>
+
+<p class="note-demo">APERÇU : démonstration seulement. Aucune donnée n'est envoyée ni conservée ; le bouton « Envoyer » montre la fiche que le gestionnaire recevrait.</p>
+
+<div class="carte" id="bloc-form">
+  <form id="form-candidat">
+    <div class="section">Vos coordonnées</div>
+    <label for="nom">Nom complet <span class="req">*</span></label>
+    <input id="nom" required value="Marc Tremblay">
+    <label for="tel">Téléphone <span class="req">*</span></label>
+    <input id="tel" required value="514 555-0123">
+    <label for="courriel">Courriel <span class="req">*</span></label>
+    <input id="courriel" type="email" required value="marc.tremblay@exemple.ca">
+    <label for="ville">Ville de résidence <span class="req">*</span></label>
+    <input id="ville" required value="Terrebonne">
+
+    <div class="section">Le poste qui vous intéresse</div>
+    <label for="poste">Poste visé <span class="req">*</span></label>
+    <select id="poste">
+      <option selected>Chauffeur Chargement arrière</option><option>Chauffeur Latéral</option><option>Chauffeur Opérateur</option><option>Aide-éboueur</option><option>Aide-opérateur</option><option>Mécanicien de véhicules lourds</option><option>Électromécanicien</option><option>Autre</option>
+    </select>
+    <label for="lieu">Lieu de travail souhaité <span class="req">*</span></label>
+    <select id="lieu">
+      <option selected>Laval</option><option>Saint-Constant</option><option>Montréal-Est</option><option>Mirabel</option><option>Saint-Jérôme</option><option>Chicoutimi</option><option>Victoriaville</option><option>Autre</option>
+    </select>
+    <label for="source">Comment avez-vous entendu parler du poste ?</label>
+    <select id="source">
+      <option selected>Facebook</option><option>Indeed</option><option>LinkedIn</option><option>Référence d'un employé</option><option>Autre</option>
+    </select>
+
+    <div class="section">Permis et expérience</div>
+    <label for="permis">Permis de conduire <span class="req">*</span></label>
+    <select id="permis"><option>Classe 1</option><option selected>Classe 3</option><option>Classe 5</option><option>Aucun</option></select>
+    <label for="cartes">Cartes de compétence ou certifications</label>
+    <input id="cartes" placeholder="Ex. DEP en mécanique de véhicules lourds, carte ASP">
+    <label for="annees">Années d'expérience dans ce type de poste <span class="req">*</span></label>
+    <select id="annees"><option>Moins de 1 an</option><option>1 à 2 ans</option><option selected>3 à 5 ans</option><option>6 à 10 ans</option><option>Plus de 10 ans</option></select>
+    <label for="secteur">Secteur d'expérience <span class="req">*</span></label>
+    <select id="secteur"><option selected>Collecte des matières résiduelles</option><option>Construction</option><option>Transport en vrac</option><option>Transport spécialisé</option><option>Livraison</option><option>Transport de passagers</option><option>Autre</option></select>
+
+    <div class="section">Vos emplois</div>
+    <label for="emp1">Employeur actuel ou le plus récent <span class="req">*</span></label>
+    <input id="emp1" required value="Collecte Ville ABC">
+    <label for="poste1">Poste occupé chez cet employeur <span class="req">*</span></label>
+    <input id="poste1" required value="Chauffeur de camion à chargement arrière">
+    <label for="duree1">Durée à cet emploi</label>
+    <select id="duree1"><option>Moins de 6 mois</option><option>6 mois à 1 an</option><option selected>1 à 3 ans</option><option>Plus de 3 ans</option></select>
+    <label for="emp2">Employeur précédent</label>
+    <input id="emp2" value="Services XYZ">
+    <label for="poste2">Poste occupé chez cet employeur</label>
+    <input id="poste2" value="Aide-éboueur">
+    <label for="duree2">Durée à cet emploi</label>
+    <select id="duree2"><option>Moins de 6 mois</option><option>6 mois à 1 an</option><option>1 à 3 ans</option><option selected>Plus de 3 ans</option></select>
+
+    <div class="section">Votre situation</div>
+    <label for="enemploi">Êtes-vous présentement en emploi ? <span class="req">*</span></label>
+    <select id="enemploi"><option selected>Oui</option><option>Non</option></select>
+    <label for="preavis">Si oui, quel préavis devez-vous donner ?</label>
+    <select id="preavis"><option>Aucun</option><option>1 semaine</option><option selected>2 semaines</option><option>Plus de 2 semaines</option></select>
+    <label for="dispo">Date de disponibilité pour commencer <span class="req">*</span></label>
+    <input id="dispo" type="date" required value="2026-12-15">
+    <label for="quart">Quart de travail recherché <span class="req">*</span></label>
+    <select id="quart"><option selected>Jour</option><option>Soir</option><option>Les deux</option></select>
+    <label for="salaire">Salaire recherché, par heure ($)</label>
+    <input id="salaire" value="27">
+    <label for="statut">Êtes-vous autorisé à travailler au Canada ? <span class="req">*</span></label>
+    <select id="statut"><option selected>Citoyen canadien</option><option>Résident permanent</option><option>Permis de travail ouvert</option><option>Permis de travail fermé</option><option>Autre</option></select>
+
+    <label class="consent"><input type="checkbox" id="consent" required checked><span>J'accepte que mes informations soient utilisées par E360S pour le recrutement et transmises au gestionnaire du poste visé. <span class="req">*</span></span></label>
+
+    <button type="submit" class="envoyer">Envoyer ma candidature</button>
+  </form>
+</div>
+
+<div class="carte fiche cache" id="bloc-fiche">
+  <div class="ok">Candidature envoyée. Voici la fiche que reçoit le gestionnaire :</div>
+  <h2 id="f-nom"></h2>
+  <div class="sub" id="f-sub"></div>
+  <p id="f-contact"></p>
+  <p id="f-ville"></p>
+  <h3>Permis et certifications</h3>
+  <p id="f-permis"></p>
+  <h3>Expérience</h3>
+  <p id="f-exp"></p>
+  <h3>Parcours</h3>
+  <ul id="f-parcours"></ul>
+  <h3>Situation</h3>
+  <p id="f-sit1"></p>
+  <p id="f-sit2"></p>
+  <p id="f-sit3"></p>
+  <p id="f-sit4"></p>
+  <p id="f-source"></p>
+  <p class="note">Note au gestionnaire : informations déclarées par le candidat dans le formulaire en ligne, à valider au premier appel du recruteur, dont le sommaire accompagne cette fiche.</p>
+  <button type="button" class="retour" id="btn-retour">Retour au formulaire</button>
+</div>
+
+<script>
+  function v(id) { return document.getElementById(id).value.trim(); }
+  document.getElementById("form-candidat").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("f-nom").textContent = v("nom");
+    document.getElementById("f-sub").textContent = v("poste") + ", " + v("lieu");
+    document.getElementById("f-contact").textContent = "Téléphone : " + v("tel") + " ; Courriel : " + v("courriel");
+    document.getElementById("f-ville").textContent = "Ville de résidence : " + v("ville");
+    document.getElementById("f-permis").textContent = "Permis : " + v("permis") + " ; Cartes : " + (v("cartes") || "aucune");
+    document.getElementById("f-exp").textContent = v("annees") + " dans le secteur : " + v("secteur");
+    var parcours = "";
+    if (v("emp1")) parcours += "<li>" + v("poste1") + ", " + v("emp1") + ", " + v("duree1") + "</li>";
+    if (v("emp2")) parcours += "<li>" + v("poste2") + ", " + v("emp2") + ", " + v("duree2") + "</li>";
+    document.getElementById("f-parcours").innerHTML = parcours;
+    document.getElementById("f-sit1").textContent = "En emploi : " + v("enemploi") + " ; Préavis : " + v("preavis");
+    document.getElementById("f-sit2").textContent = "Disponible à partir du : " + v("dispo");
+    document.getElementById("f-sit3").textContent = "Quart recherché : " + v("quart") + (v("salaire") ? " ; Salaire recherché : " + v("salaire") + " $/h" : "");
+    document.getElementById("f-sit4").textContent = "Statut d'autorisation de travail : " + v("statut");
+    document.getElementById("f-source").textContent = "Source : " + v("source");
+    document.getElementById("bloc-form").classList.add("cache");
+    document.getElementById("bloc-fiche").classList.remove("cache");
+    window.scrollTo(0, 0);
+  });
+  document.getElementById("btn-retour").addEventListener("click", function () {
+    document.getElementById("bloc-fiche").classList.add("cache");
+    document.getElementById("bloc-form").classList.remove("cache");
+    window.scrollTo(0, 0);
+  });
+</script>
+</body>
+</html>
